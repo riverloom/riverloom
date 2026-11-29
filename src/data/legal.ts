@@ -741,7 +741,7 @@ export const TERMS_SECTIONS: LegalSectionContent[] = [
 export const REFUND_SECTIONS: LegalSectionContent[] = [
   {
     heading: "Overview",
-    subheading: "Our refund philosophy",
+    subheading: "Our refund policy",
     content: [
       "At RiverLoom, we strive to deliver exceptional value in every engagement. Our refund policy is designed to be fair and transparent — protecting both our clients and our team.",
       "Because our services range from custom software development to AI solutions and SaaS products, refund terms vary by service type. The following sections outline these differences clearly.",
