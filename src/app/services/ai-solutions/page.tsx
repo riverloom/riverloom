@@ -1,64 +1,44 @@
-import { Metadata } from "next";
 import { serviceContents } from "@/data/service-content";
 import ServicePageClient from "@/components/ui/ServicePageClient";
-import { buildMetadata } from "@/lib/metadata";
-import { canonicalUrl } from "@/lib/metadata";
-import { pageMeta } from "@/lib/site-config";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const content = serviceContents["ai-solutions"];
+const path = "/services/ai-solutions";
 
-export const metadata: Metadata = {
+const seo = {
   title: content.metaTitle,
   description: content.metaDesc,
-  openGraph: {
-    title: content.metaTitle,
-    description: content.metaDesc,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content.metaTitle,
-    description: content.metaDesc,
-  },
+  path,
+  name: content.title,
+  serviceType: "Artificial Intelligence Development",
+  keywords: [
+    "AI development company India",
+    "AI solutions",
+    "intelligent automation",
+    "custom LLM development",
+    "AI chatbots",
+    "computer vision development",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Services",
+    sectionPath: "/services",
+    pageName: "AI Solutions",
+    pagePath: path,
+  }),
+  faqs: content.faqs,
 };
 
-export default function AISolutionsPage() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Services", item: "/services" },
-    { name: "AI Solutions", item: "/services/ai-solutions" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function AISolutionsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            ...breadcrumbSchema(breadcrumbs),
-            "@context": "https://schema.org",
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            ...serviceSchema(content.title, content.description, "/services/ai-solutions"),
-            "@context": "https://schema.org",
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            ...faqSchema(content.faqs),
-            "@context": "https://schema.org",
-          }),
-        }}
-      />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <ServicePageClient content={content} />
     </>
   );

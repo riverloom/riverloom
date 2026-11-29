@@ -1,33 +1,33 @@
-"use client";
-
-import { useEffect } from "react";
-
 /**
- * Render JSON-LD structured data in a script tag.
- * Accepts a single schema object or an array of schema objects.
+ * Renders JSON-LD structured data as a server component.
+ *
+ * Server-rendered on purpose: structured data must be present in the initial
+ * HTML response for crawlers that do not execute JavaScript. No client
+ * component, no effects, no hydration cost.
+ *
+ * Usage:
+ *   <JsonLd data={serviceSchema({ ... })} />
+ *   <JsonLd data={[breadcrumbSchema(items), faqSchema(faqs)]} />
  */
 export default function JsonLd({
   data,
 }: {
   data: Record<string, unknown> | Record<string, unknown>[];
 }) {
-  const items = Array.isArray(data) ? data : [data];
-
-  useEffect(() => {
-    // Each JSON-LD script is already rendered via SSR below.
-    // This effect is just a safety check - no double-rendering needed.
-  }, []);
+  const nodes = Array.isArray(data) ? data : [data];
 
   return (
     <>
-      {items.map((item, i) => (
+      {nodes.map((node, index) => (
         <script
-          key={i}
+          key={index}
           type="application/ld+json"
+          // Content is generated exclusively from typed, trusted objects in
+          // this repository — never from user input.
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              ...item,
               "@context": "https://schema.org",
+              ...node,
             }),
           }}
         />

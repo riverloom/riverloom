@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, ArrowUpRight, Loader2 } from "lucide-react";
+import { trackConversion } from "@/lib/analytics";
 
 interface FormData {
   name: string;
@@ -66,6 +67,9 @@ export default function SolutionContactForm() {
         return;
       }
       setStep("success");
+      // This form is the "book a strategy call" CTA, so it counts as a
+      // consultation booking rather than a generic contact submission.
+      trackConversion("consultationBooking");
     } catch {
       setStep("form");
     }

@@ -1,28 +1,43 @@
-import { Metadata } from "next";
 import { getSolution } from "@/data/solutions";
 import SolutionPageClient from "@/components/solutions/SolutionPageClient";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const solution = getSolution("business")!;
+const path = "/solutions/business";
 
-export const metadata: Metadata = {
-  title: "Business-Driven Innovation | RiverLoom",
-  description: "Technology decisions tied to revenue, retention, and market share.",
-  openGraph: { title: "Business-Driven Innovation | RiverLoom", description: solution.heroDescription, type: "website" },
-  twitter: { card: "summary_large_image", title: "Business-Driven Innovation | RiverLoom", description: solution.heroDescription },
+const seo = {
+  title: "Business-Driven Innovation — RiverLoom",
+  description:
+    "We measure success in revenue growth, user retention, and market share — not sprint velocity. Technology decisions are business decisions.",
+  path,
+  name: solution.title,
+  serviceType: "Digital Transformation Consulting",
+  keywords: [
+    "digital transformation services",
+    "business process automation",
+    "software ROI consulting",
+    "enterprise digital strategy",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Solutions",
+    sectionPath: "/solutions",
+    pageName: solution.title,
+    pagePath: path,
+  }),
+  faqs: solution.faqs,
 };
 
-export default function Page() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Solutions", item: "/solutions" },
-    { name: "Business-Driven Innovation", item: "/solutions/business" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(solution.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <SolutionPageClient solution={solution} />
     </>
   );

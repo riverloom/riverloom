@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, FormEvent } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { BOOKING_URL, BOOKING_ATTRS } from "@/lib/booking";
+import { trackConversion } from "@/lib/analytics";
 import {
   ArrowRight, ArrowUpRight, Check, Send, Loader2, Calendar,
   Cpu, Grid3x3, Monitor, Smartphone, Cloud, Globe,
@@ -96,6 +97,10 @@ function ContactForm({ serviceTitle }: { serviceTitle: string }) {
         return;
       }
       setStatus("success");
+      // A service enquiry is a quote request. The service title is used as the
+      // discriminator so the same visitor can convert for two different
+      // services without the dedupe key swallowing the second one.
+      trackConversion("quoteRequest", serviceTitle);
       setForm({ name: "", company: "", email: "", phone: "", service: serviceTitle, budget: "", timeline: "", details: "" });
     } catch {
       setStatus("error");

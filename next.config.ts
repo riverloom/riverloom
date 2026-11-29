@@ -1,18 +1,50 @@
 import type { NextConfig } from "next";
 
-const csp = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://snap.licdn.com https://static.hotjar.com https://www.clarity.ms https://connect.facebook.net;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob: https:;
-  font-src 'self' data:;
-  connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.hotjar.com https://*.hotjar.io wss://*.hotjar.com https://www.clarity.ms https://*.clarity.ms https://px.ads.linkedin.com https://px.ads.linkedin.com https://www.linkedin.com;
-  frame-src 'self' https://www.googletagmanager.com https://www.google.com;
-  object-src 'none';
-  base-uri 'self';
-  form-action 'self';
-  frame-ancestors 'self';
-`;
+/**
+ * Content Security Policy.
+ *
+ * `script-src` / `img-src` / `connect-src` include only the Google endpoints the
+ * Ads + GA4 tags actually use:
+ *   - www.googletagmanager.com   (gtag.js)
+ *   - *.google-analytics.com     (GA4 hits)
+ *   - *.googleadservices.com     (Ads conversion pings)
+ *   - www.google.com / *.doubleclick.net (Ads remarketing + conversion iframes)
+ * `'unsafe-inline'` is required for the inline Consent Mode bootstrap that must
+ * run before any third-party script; `'unsafe-eval'` is required by the Three.js
+ * WebGL shaders used in the hero scene.
+ */
+const GOOGLE_SCRIPT_SRC = [
+  "https://www.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://www.googleadservices.com",
+  "https://googleads.g.doubleclick.net",
+];
+
+const GOOGLE_CONNECT_SRC = [
+  "https://www.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://analytics.google.com",
+  "https://*.google-analytics.com",
+  "https://www.googleadservices.com",
+  "https://googleads.g.doubleclick.net",
+  "https://pagead2.googlesyndication.com",
+  "https://www.google.com",
+];
+
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-eval' 'unsafe-inline' ${GOOGLE_SCRIPT_SRC.join(" ")}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' ${GOOGLE_CONNECT_SRC.join(" ")} https://*.clarity.ms https://www.clarity.ms`,
+  "frame-src 'self' https://www.googletagmanager.com https://www.google.com https://td.doubleclick.net https://bid.g.doubleclick.net",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
 
 const nextConfig: NextConfig = {
   images: {
@@ -21,40 +53,26 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
-  /* ─── Compression ─── */
   compress: true,
-
-  /* ─── Production Source Maps ─── */
   productionBrowserSourceMaps: false,
-
-  /* ─── Powered By Header ─── */
   poweredByHeader: false,
 
   /* ─── Redirects ─── */
   async redirects() {
     return [
-      // Canonical redirects — trailing slash handling
+      // Short marketing URLs → canonical policy pages (permanent, single hop).
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/terms", destination: "/terms-and-conditions", permanent: true },
+      { source: "/refund", destination: "/refund-policy", permanent: true },
+      { source: "/cancellation", destination: "/cancellation-policy", permanent: true },
+
+      // Trailing-slash normalisation for nested page routes.
       {
-        source: "/privacy",
-        destination: "/privacy-policy",
+        source: "/services/",
+        destination: "/services",
         permanent: true,
       },
-      {
-        source: "/terms",
-        destination: "/terms-and-conditions",
-        permanent: true,
-      },
-      {
-        source: "/refund",
-        destination: "/refund-policy",
-        permanent: true,
-      },
-      {
-        source: "/cancellation",
-        destination: "/cancellation-policy",
-        permanent: true,
-      },
-      // www → non-www (handled at hosting level, fallback here)
+      // www → apex. Hosted at the edge too; this is a safety net.
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.riverloom.in" }],
@@ -64,75 +82,61 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  /* ─── Security Headers ─── */
+  /* ─── Security + caching headers ─── */
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: [
-          {
-            key: "Content-Security-Policy",
-            value: csp.replace(/\s{2,}/g, " ").trim(),
-          },
-          {
-            key: "X-Frame-Options",
-            value: "DENY",
-          },
-          {
-            key: "X-Content-Type-Options",
-            value: "nosniff",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
             value: [
               "camera=()",
               "microphone=()",
               "geolocation=()",
-              "interest-cohort=()",
               "payment=()",
               "usb=()",
+              "interest-cohort=()",
             ].join(", "),
           },
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",
           },
-          {
-            key: "X-DNS-Prefetch-Control",
-            value: "on",
-          },
+          { key: "X-DNS-Prefetch-Control", value: "on" },
+          // Frame protection is enforced via CSP frame-ancestors; X-Frame-Options
+          // is kept as a legacy fallback using the equivalent directive value.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
-      // HTML pages — prevent CDN from serving stale HTML after redeploys
+      // HTML must revalidate so metadata changes ship immediately after deploy.
       {
-        source: "/:path((?!_next/static|assets|api|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|apple-icon\\.png|icon0\\.svg|icon1\\.png).*)",
+        source: "/:path((?!_next/static|assets|api|favicon|manifest|robots|sitemap|apple-icon|icon).*)",
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=0, must-revalidate",
-          },
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
       },
+      // Hashed build output is immutable.
       {
-        source: "/assets/(.*)",
+        source: "/_next/static/:path*",
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
       {
-        source: "/favicon.ico",
+        source: "/assets/:path*",
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400",
-          },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      // Brand/social assets: cacheable but replaceable within a day.
+      {
+        source: "/(favicon.ico|favicon-48x48.png|favicon-96x96.png|icon.svg|apple-icon.png|og-image.png|manifest.webmanifest)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
         ],
       },
     ];

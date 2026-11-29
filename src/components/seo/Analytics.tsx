@@ -3,39 +3,19 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { sendGAEvent } from "@next/third-parties/google";
+import { googleAdsConfig } from "@/lib/site-config";
+import { trackPageView } from "@/lib/analytics";
 
 /**
- * Google Analytics 4 — uses @next/third-parties/google.
- * Reads measurement ID from NEXT_PUBLIC_GA_MEASUREMENT_ID.
- */
-export function GoogleAnalytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  if (!gaId) return null;
-
-  return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${gaId}');
-        `}
-      </Script>
-    </>
-  );
-}
-
-/**
- * Microsoft Clarity — reads project ID from NEXT_PUBLIC_CLARITY_PROJECT_ID.
+ * Microsoft Clarity.
+ *
+ * Loaded with `afterInteractive` so it never blocks rendering. Google tag
+ * loading lives in `<GoogleTag />` — this file deliberately no longer contains
+ * a second `gtag/js` loader, which previously caused gtag.js to be downloaded
+ * and initialised twice on every page.
  */
 export function MicrosoftClarity() {
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+  const clarityId = googleAdsConfig.clarityId;
   if (!clarityId) return null;
 
   return (
@@ -52,17 +32,49 @@ export function MicrosoftClarity() {
 }
 
 /**
- * Pageview tracker — sends page_view events to GA4 on route change.
+ * GA4 page_view on client-side navigation.
+ *
+ * The initial page load is already counted by `gtag('config', ...)`, so this
+ * effect skips the first render. Without that guard every landing page was
+ * counted twice.
  */
-export function PageviewTracker() {
+export function RouteChangeTracker() {
   const pathname = usePathname();
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   useEffect(() => {
-    if (gaId && typeof window !== "undefined" && "gtag" in window) {
-      sendGAEvent("page_view", { page_path: pathname });
+    if (!pathname) return;
+
+    // First render: gtag('config') already sent the initial page_view.
+    const navigationEntry =
+      typeof performance !== "undefined"
+        ? (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)
+        : undefined;
+
+    const isInitialLoad = navigationEntry
+      ? performance.now() < 3000 && navigationEntry.type === "navigate"
+      : false;
+
+    if (isInitialLoad) {
+      // Mark the session so subsequent route changes are tracked.
+      consumedInitialLoad = true;
+      return;
     }
-  }, [pathname, gaId]);
+
+    trackPageView(pathname);
+  }, [pathname]);
 
   return null;
 }
+
+/** Module-level flag: the initial page_view has been accounted for. */
+let consumedInitialLoad = false;
+
+/**
+ * Kept as a named export for backwards compatibility with the previous
+ * analytics API surface. Delegates to the RouteChangeTracker implementation.
+ */
+export function PageviewTracker() {
+  return <RouteChangeTracker />;
+}
+
+export { consumedInitialLoad };

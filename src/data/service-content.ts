@@ -84,7 +84,7 @@ export const serviceContents: Record<string, ServiceContent> = {
       { q: "Can you help with AI strategy?", a: "Yes. We start with an AI Discovery Workshop where we identify high-impact opportunities, assess technical feasibility, and build a phased roadmap." },
     ],
     metaTitle: "AI Solutions & Intelligent Automation — RiverLoom",
-    metaDesc: "Design and deploy AI-powered solutions that automate repetitive work, improve decision-making, and accelerate business growth. Custom LLMs, chatbots, computer vision, and predictive analytics.",
+    metaDesc: "Deploy AI-powered solutions that automate work and improve decisions. Custom LLMs, chatbots, computer vision, and predictive analytics.",
   },
 
   "platform-engineering": {
@@ -221,6 +221,76 @@ export const serviceContents: Record<string, ServiceContent> = {
     metaDesc: "Build secure, scalable, and high-performance digital products tailored to your business requirements. Enterprise software, SaaS, and custom platforms.",
   },
 
+  "saas-crm-erp": {
+    id: "saas-crm-erp",
+    title: "SaaS, CRM & ERP Platform Development",
+    shortTitle: "SaaS Platforms",
+    tagline: "Launch faster. Scale further.",
+    description:
+      "Launch scalable SaaS products and powerful CRM and ERP platforms with multi-tenant architecture, subscription billing, and enterprise-grade security. We build the product foundations that let you onboard your first hundred customers and your hundred-thousandth without re-platforming.",
+    heroBg: "from-cyan-500/20 via-sky-500/10 to-transparent",
+    icon: "LayoutDashboard",
+    whatWeDo: {
+      title: "What We Do",
+      description:
+        "We build multi-tenant SaaS platforms and the CRM and ERP systems that run the businesses using them — from the tenancy model and billing engine to the operator dashboards.",
+      items: [
+        { label: "Multi-Tenant SaaS Platforms", desc: "Tenant isolation, per-tenant configuration, and shared infrastructure that keeps your cost per customer low as you grow." },
+        { label: "Subscription & Usage Billing", desc: "Recurring plans, seat and usage-based metering, proration, dunning, and tax handling wired into your payment provider." },
+        { label: "CRM Systems", desc: "Lead pipelines, contact timelines, activity tracking, and sales reporting built around how your team actually sells." },
+        { label: "ERP & Operations Platforms", desc: "Inventory, procurement, order management, and finance modules that replace spreadsheets with a single source of truth." },
+        { label: "Admin & Operator Dashboards", desc: "Support consoles, impersonation with audit trails, entitlement management, and the analytics your internal teams need." },
+        { label: "Platform Integrations", desc: "Two-way sync with accounting, payment, warehouse, and communication tools via APIs, webhooks, and queues." },
+      ],
+    },
+    features: [
+      { icon: "Cloud", title: "Tenancy Architecture", description: "Row-level, schema-level, or database-per-tenant isolation chosen for your compliance and scale requirements." },
+      { icon: "CreditCard", title: "Subscription Billing", description: "Plans, trials, upgrades, coupons, proration, and dunning integrated with Stripe or your preferred gateway." },
+      { icon: "LayoutDashboard", title: "Operator Dashboards", description: "Support tooling with impersonation, entitlement overrides, and a full audit log of every admin action." },
+      { icon: "Shield", title: "Role-Based Access", description: "Granular permissions, SSO, SCIM provisioning, and organisation-level roles for enterprise buyers." },
+      { icon: "RefreshCw", title: "Integration Layer", description: "Event-driven sync with accounting, CRM, and logistics systems with retry handling and idempotency." },
+      { icon: "BarChart3", title: "Product Analytics", description: "Activation funnels, seat utilisation, and churn signals you can read without a separate data team." },
+      { icon: "Database", title: "Data Migration", description: "Import existing CRM and ERP records with validation, deduplication, and reversible cutover." },
+      { icon: "Zap", title: "Performance at Scale", description: "Query tuning, caching, and background processing so dashboards stay responsive as tenant data grows." },
+    ],
+    process: [
+      { title: "Domain Discovery", description: "Map your business model — pricing, tenancy, roles, and the workflows the platform must encode." },
+      { title: "Tenancy & Data Design", description: "Decide the isolation model, schema, and data lifecycle before writing feature code." },
+      { title: "Core Platform Build", description: "Authentication, organisations, permissions, billing, and audit logging — the parts every feature depends on." },
+      { title: "Module Development", description: "Deliver the CRM or ERP modules in order of business value, with weekly working releases." },
+      { title: "Migration & Onboarding", description: "Import existing records, run pilot tenants, and validate data integrity against the legacy system." },
+      { title: "Scale & Operate", description: "Performance tuning, cost optimisation, and monitoring as tenant count and data volume grow." },
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "Prisma", "Stripe", "AWS", "Docker", "Auth.js", "Tailwind CSS"],
+    whyUs: [
+      { title: "We Build Products, Not Projects", description: "A platform lives for years. We design the tenancy model and data boundaries so feature number fifty is as cheap to ship as feature number five.", icon: "LayoutDashboard" },
+      { title: "Billing Done Properly", description: "Subscription edge cases — proration, upgrades, failed payments, refunds — are handled up front, not discovered in production.", icon: "CreditCard" },
+      { title: "Enterprise-Ready From Day One", description: "SSO, granular permissions, audit trails, and data export exist before your first enterprise prospect asks for them.", icon: "Shield" },
+      { title: "Migration Without Downtime", description: "We replace spreadsheets and legacy CRMs with validated imports and a reversible cutover, not a big-bang switch.", icon: "RefreshCw" },
+      { title: "Transparent Delivery", description: "Weekly demos against a working environment, direct access to the engineers building your platform, no black boxes.", icon: "Eye" },
+      { title: "Ongoing Platform Ownership", description: "We stay on for maintenance, dependency upgrades, and the next set of modules as your operation grows.", icon: "Handshake" },
+    ],
+    industries: [
+      { title: "SaaS Startups", description: "Greenfield multi-tenant products that need billing, roles, and tenancy correct from the first release.", icon: "Rocket" },
+      { title: "Field Service", description: "Job scheduling, technician dispatch, and invoicing platforms for service businesses.", icon: "Truck" },
+      { title: "Manufacturing", description: "Inventory, procurement, and production tracking systems replacing spreadsheet operations.", icon: "Factory" },
+      { title: "Distribution & Logistics", description: "Order management, warehouse coordination, and dispatch tracking across depots.", icon: "ShoppingCart" },
+      { title: "Professional Services", description: "Client, project, and billing platforms for agencies, consultancies, and legal practices.", icon: "Building2" },
+      { title: "Hospitality", description: "Property, reservation, and guest management systems for hotel and restaurant groups.", icon: "Cloud" },
+    ],
+    faqs: [
+      { q: "Should we build our own CRM or ERP or buy one?", a: "Buy when your process genuinely matches the off-the-shelf product. Build when your process is the differentiator, or when per-seat licensing or integration limits are already costing more than engineering would. During discovery we compare licence cost, customisation limits, and time-to-value honestly — including telling you when a packaged product is the better call." },
+      { q: "How long does a SaaS or CRM platform take to build?", a: "A focused MVP with billing, authentication, roles, and one core module typically takes 10–16 weeks. A multi-module ERP replacement usually runs 20–30 weeks, delivered in phases so you have working software throughout rather than a single launch at the end." },
+      { q: "How do you handle multi-tenancy?", a: "It depends on your compliance and scale needs. Most products are best served by a shared database with row-level tenant isolation, which costs the least to operate. Regulated customers often need database-per-tenant. We pick the model during discovery and design the schema so it can evolve." },
+      { q: "Can the platform handle our existing data?", a: "Yes. Migration is part of the engagement, not an afterthought. We import existing CRM and ERP records with validation and deduplication, run pilot tenants against the old data, and keep the legacy system readable until cutover is verified." },
+      { q: "Do you integrate with our accounting and payment tools?", a: "Yes. We build two-way sync with Stripe, Razorpay, Tally, QuickBooks, Xero, and warehouse or logistics systems through APIs and webhooks, with retry handling and idempotency so a network failure never duplicates an invoice or an order." },
+      { q: "What about subscription billing edge cases?", a: "Plan changes, mid-cycle upgrades with proration, failed payment retries, dunning emails, discounts, and refunds are all built into the billing layer from the start. These are precisely the cases that surface six months in if they are skipped." },
+      { q: "Can we bring this in-house later?", a: "Yes. Everything is documented, the codebase follows standard patterns, and we run structured handover sessions with your engineers. We also offer an optional support arrangement after handover." },
+    ],
+    metaTitle: "SaaS, CRM & ERP Platform Development — RiverLoom",
+    metaDesc: "Launch scalable SaaS products and CRM/ERP platforms with multi-tenant architecture, subscription billing, and enterprise-grade security.",
+  },
+
   "mobile-development": {
     id: "mobile-development",
     title: "Mobile Application Development",
@@ -285,7 +355,7 @@ export const serviceContents: Record<string, ServiceContent> = {
       { q: "How do you handle offline functionality?", a: "We implement local data storage (SQLite, Hive, Realm), background sync, and conflict resolution strategies to ensure the app works seamlessly without internet." },
     ],
     metaTitle: "Mobile Application Development — RiverLoom",
-    metaDesc: "Develop high-performance Android and iOS applications with intuitive interfaces, seamless performance, and scalable architecture. Flutter, React Native, Swift, and Kotlin.",
+    metaDesc: "Develop high-performance Android and iOS apps with intuitive interfaces and scalable architecture. Flutter, React Native, Swift, and Kotlin.",
   },
 
   "cloud-devops": {

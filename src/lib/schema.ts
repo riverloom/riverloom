@@ -1,105 +1,165 @@
 /**
- * JSON-LD Structured Data generators.
- * All functions return a plain object — serialize with JSON.stringify in a
- * `<script type="application/ld+json">` tag.
+ * JSON-LD structured data generators.
+ *
+ * Every generator returns a plain object. Serialize with `JSON.stringify` inside
+ * a `<script type="application/ld+json">` tag (see `src/components/seo/JsonLd.tsx`).
+ *
+ * Rules enforced here:
+ *  - Only verified business facts from `siteConfig` are used.
+ *  - No fabricated ratings, reviews, awards, or certifications.
+ *  - `@context` is applied once at the top level by the renderer, never repeated
+ *    inside nested nodes.
  */
 import { siteConfig } from "./site-config";
+import { absoluteUrl } from "./metadata";
 
-/* ─── Helpers ─── */
-
-interface BreadcrumbItem {
+export interface BreadcrumbItem {
   name: string;
+  /** Site-relative path or absolute URL. */
   item: string;
 }
 
-interface LocalBusinessArgs {
-  name?: string;
-  description?: string;
-  image?: string;
-  telephone?: string;
-  email?: string;
-  address?: string;
-  areaServed?: string[];
+const ORG_ID = `${siteConfig.url}/#organization`;
+const WEBSITE_ID = `${siteConfig.url}/#website`;
+
+/** Postal address node built from the single verified address record. */
+function postalAddress() {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.streetAddress,
+    addressLocality: siteConfig.address.addressLocality,
+    addressRegion: siteConfig.address.addressRegion,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.addressCountry,
+  };
 }
 
-/* ─── Organization (SoftwareCompany + LocalBusiness) ─── */
+/** Countries RiverLoom genuinely serves. */
+const AREA_SERVED = [
+  { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Country", name: "Canada" },
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "United Arab Emirates" },
+];
+
+/* ─── Organization ─── */
 
 export function organizationSchema() {
   return {
-    "@context": "https://schema.org",
-    "@type": ["Organization", "SoftwareCompany", "ProfessionalService"],
+    "@type": "Organization",
+    "@id": ORG_ID,
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}${siteConfig.logo}`,
-    image: `${siteConfig.url}${siteConfig.socialPreview}`,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address,
+    /**
+     * Square logo, as required for Organization markup.
+     * Google expects a crawlable, square image; the 356×344 lockup is used
+     * elsewhere on-page only.
+     */
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl(siteConfig.logoSquare),
+      width: 512,
+      height: 512,
     },
+    image: absoluteUrl(siteConfig.socialPreview),
+    email: siteConfig.email,
+    telephone: siteConfig.phoneE164,
+    address: postalAddress(),
     foundingDate: `${siteConfig.foundingYear}`,
-    sameAs: siteConfig.sameAs,
-    knowsAbout: [
-      "Software Engineering",
-      "AI & Machine Learning",
-      "Platform Engineering",
-      "Mobile Development",
-      "Cloud Infrastructure",
-      "Web Development",
+    sameAs: [...siteConfig.sameAs],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: siteConfig.phoneE164,
+        contactType: "sales",
+        email: siteConfig.email,
+        areaServed: ["IN", "US", "GB", "CA", "AU", "AE"],
+        availableLanguage: ["English", "Hindi"],
+      },
     ],
-    areaServed: [
-      "India",
-      "United States",
-      "United Kingdom",
-      "Canada",
-      "Australia",
-      "United Arab Emirates",
-      "Singapore",
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Custom Software Development",
+      "SaaS Platform Development",
+      "Mobile Application Development",
+      "Web Development",
+      "Cloud Engineering",
+      "DevOps",
+      "Enterprise Software",
+      "Digital Transformation",
     ],
   };
 }
 
-/* ─── Local Business ─── */
+/* ─── WebSite ─── */
 
-export function localBusinessSchema(args?: LocalBusinessArgs) {
+export function websiteSchema() {
   return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: args?.name || siteConfig.name,
-    description:
-      args?.description ||
-      "Premium software engineering studio specializing in AI, platform engineering, and digital product development.",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    description: siteConfig.description,
     url: siteConfig.url,
-    image: `${siteConfig.url}${siteConfig.socialPreview}`,
-    telephone: args?.telephone || siteConfig.phone,
-    email: args?.email || siteConfig.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: args?.address || siteConfig.address,
-    },
-    areaServed: args?.areaServed || [
-      { "@type": "City", name: "India" },
-      { "@type": "Country", name: "US" },
-      { "@type": "Country", name: "UK" },
-    ],
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  };
+}
+
+/* ─── ProfessionalService (local SEO) ─── */
+
+export function professionalServiceSchema() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${siteConfig.url}/#service-area`,
+    name: siteConfig.name,
+    description:
+      "Software engineering studio delivering AI systems, custom software, SaaS platforms, web and mobile applications, and cloud infrastructure.",
+    url: siteConfig.url,
+    image: absoluteUrl(siteConfig.socialPreview),
+    logo: absoluteUrl(siteConfig.logoSquare),
+    telephone: siteConfig.phoneE164,
+    email: siteConfig.email,
+    address: postalAddress(),
+    areaServed: AREA_SERVED,
+    parentOrganization: { "@id": ORG_ID },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-        ],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         opens: "09:00",
         closes: "18:00",
       },
     ],
-    sameAs: siteConfig.sameAs,
+    sameAs: [...siteConfig.sameAs],
+  };
+}
+
+/* ─── WebPage (+ optional breadcrumb) ─── */
+
+export function webPageSchema(args: {
+  name: string;
+  description: string;
+  path: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  breadcrumbs?: BreadcrumbItem[];
+}) {
+  return {
+    "@type": args.type ?? "WebPage",
+    name: args.name,
+    description: args.description,
+    url: absoluteUrl(args.path),
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    inLanguage: "en",
+    ...(args.breadcrumbs
+      ? { breadcrumb: breadcrumbSchema(args.breadcrumbs) }
+      : {}),
   };
 }
 
@@ -107,95 +167,36 @@ export function localBusinessSchema(args?: LocalBusinessArgs) {
 
 export function breadcrumbSchema(items: BreadcrumbItem[]) {
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
+    itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
-      position: i + 1,
+      position: index + 1,
       name: item.name,
-      item: item.item.startsWith("http")
-        ? item.item
-        : `${siteConfig.url}${item.item}`,
+      item: item.item.startsWith("http") ? item.item : absoluteUrl(item.item),
     })),
   };
 }
 
-/* ─── Website ─── */
+/* ─── Service ─── */
 
-export function websiteSchema() {
+export function serviceSchema(args: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+}) {
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.name,
-    alternateName: siteConfig.shortName,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-}
-
-/* ─── WebPage ─── */
-
-export function webPageSchema(
-  name: string,
-  description: string,
-  url: string,
-  breadcrumbs?: BreadcrumbItem[]
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name,
-    description,
-    url,
-    ...(breadcrumbs
-      ? {
-          breadcrumb: breadcrumbSchema(breadcrumbs),
-        }
-      : {}),
-  };
-}
-
-/* ─── ContactPoint ─── */
-
-export function contactPointSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ContactPoint",
-    telephone: siteConfig.phone,
-    contactType: "sales",
-    email: siteConfig.email,
-    areaServed: ["IN", "US", "GB", "CA", "AU"],
-    availableLanguage: ["English", "Hindi"],
-  };
-}
-
-/* ─── Service (for individual service pages) ─── */
-
-export function serviceSchema(
-  name: string,
-  description: string,
-  url: string,
-  providerName?: string
-) {
-  return {
-    "@context": "https://schema.org",
     "@type": "Service",
-    name,
-    description,
-    url,
-    provider: {
-      "@type": "Organization",
-      name: providerName || siteConfig.name,
+    name: args.name,
+    description: args.description,
+    serviceType: args.serviceType ?? args.name,
+    url: absoluteUrl(args.path),
+    provider: { "@id": ORG_ID },
+    areaServed: AREA_SERVED.map((area) => area.name),
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Startups and enterprises",
     },
-    areaServed: ["IN", "US", "GB", "CA", "AU"],
   };
 }
 
@@ -203,7 +204,6 @@ export function serviceSchema(
 
 export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
@@ -216,35 +216,47 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
   };
 }
 
-/* ─── Product / SoftwareApplication ─── */
+/* ─── CreativeWork (portfolio / project detail pages) ─── */
 
-export function softwareAppSchema(
-  name: string,
-  description: string,
-  url: string,
-  operatingSystem: string,
-  applicationCategory: string
-) {
+export function creativeWorkSchema(args: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  genre?: string;
+  externalUrl?: string;
+}) {
   return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name,
-    description,
-    url,
-    operatingSystem,
-    applicationCategory,
-    author: {
-      "@type": "Organization",
-      name: siteConfig.name,
-    },
+    "@type": "CreativeWork",
+    name: args.name,
+    description: args.description,
+    url: absoluteUrl(args.path),
+    creator: { "@id": ORG_ID },
+    ...(args.image ? { image: absoluteUrl(args.image) } : {}),
+    ...(args.genre ? { genre: args.genre } : {}),
+    ...(args.externalUrl ? { sameAs: [args.externalUrl] } : {}),
   };
 }
 
-/* ─── Aggregate multiple schemas into one JSON-LD block ─── */
+/* ─── Site-wide graph ─── */
 
-export function aggregateSchemas(schemas: Record<string, unknown>[]) {
-  return schemas.map((s) => ({
-    ...s,
+/**
+ * The site-wide graph emitted once in the root layout.
+ * Organization / WebSite / ProfessionalService are linked by stable `@id`s so
+ * search engines merge them into one entity rather than three unrelated nodes.
+ */
+export function siteGraph() {
+  return {
     "@context": "https://schema.org",
-  }));
+    "@graph": [
+      organizationSchema(),
+      websiteSchema(),
+      professionalServiceSchema(),
+    ],
+  };
 }
+
+export const schemaIds = {
+  organization: ORG_ID,
+  website: WEBSITE_ID,
+} as const;

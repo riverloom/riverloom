@@ -1,29 +1,43 @@
-import { Metadata } from "next";
 import { serviceContents } from "@/data/service-content";
 import ServicePageClient from "@/components/ui/ServicePageClient";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
-const content = serviceContents["custom-software"];
+const content = serviceContents["saas-crm-erp"];
+const path = "/services/saas-crm-erp";
 
-export const metadata: Metadata = {
-  title: "SaaS, CRM & ERP Platform Development — RiverLoom",
-  description: "Launch scalable SaaS products and powerful CRM/ERP platforms with multi-tenant architecture, subscription management, and enterprise-grade security — designed to grow with your business.",
-  openGraph: { title: "SaaS, CRM & ERP Development — RiverLoom", description: "Build scalable SaaS platforms with multi-tenant architecture and enterprise security.", type: "website" as const },
-  twitter: { card: "summary_large_image", title: "SaaS, CRM & ERP Development — RiverLoom", description: "Build scalable SaaS platforms with multi-tenant architecture and enterprise security." },
+const seo = {
+  title: content.metaTitle,
+  description: content.metaDesc,
+  path,
+  name: content.title,
+  serviceType: "SaaS and CRM/ERP Platform Development",
+  keywords: [
+    "SaaS development company",
+    "multi-tenant SaaS platform development",
+    "CRM development company",
+    "ERP software development",
+    "subscription billing integration",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Services",
+    sectionPath: "/services",
+    pageName: "SaaS, CRM & ERP",
+    pagePath: path,
+  }),
+  faqs: content.faqs,
 };
 
-export default function SaasCrmErpPage() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Services", item: "/services" },
-    { name: "SaaS, CRM & ERP", item: "/services/saas-crm-erp" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function SaasCrmErpPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...serviceSchema(content.title, content.description, "/services/saas-crm-erp"), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(content.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <ServicePageClient content={content} />
     </>
   );

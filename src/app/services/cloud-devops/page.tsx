@@ -1,29 +1,43 @@
-import { Metadata } from "next";
 import { serviceContents } from "@/data/service-content";
 import ServicePageClient from "@/components/ui/ServicePageClient";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const content = serviceContents["cloud-devops"];
+const path = "/services/cloud-devops";
 
-export const metadata: Metadata = {
+const seo = {
   title: content.metaTitle,
   description: content.metaDesc,
-  openGraph: { title: content.metaTitle, description: content.metaDesc, type: "website" },
-  twitter: { card: "summary_large_image", title: content.metaTitle, description: content.metaDesc },
+  path,
+  name: content.title,
+  serviceType: "Cloud Engineering and DevOps",
+  keywords: [
+    "cloud engineering company",
+    "DevOps consulting India",
+    "Kubernetes consulting",
+    "AWS migration services",
+    "API integration services",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Services",
+    sectionPath: "/services",
+    pageName: "Cloud & DevOps",
+    pagePath: path,
+  }),
+  faqs: content.faqs,
 };
 
-export default function CloudDevOpsPage() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Services", item: "/services" },
-    { name: "Cloud & DevOps", item: "/services/cloud-devops" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function CloudDevOpsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...serviceSchema(content.title, content.description, "/services/cloud-devops"), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(content.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <ServicePageClient content={content} />
     </>
   );

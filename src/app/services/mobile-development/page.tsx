@@ -1,29 +1,43 @@
-import { Metadata } from "next";
 import { serviceContents } from "@/data/service-content";
 import ServicePageClient from "@/components/ui/ServicePageClient";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const content = serviceContents["mobile-development"];
+const path = "/services/mobile-development";
 
-export const metadata: Metadata = {
+const seo = {
   title: content.metaTitle,
   description: content.metaDesc,
-  openGraph: { title: content.metaTitle, description: content.metaDesc, type: "website" },
-  twitter: { card: "summary_large_image", title: content.metaTitle, description: content.metaDesc },
+  path,
+  name: content.title,
+  serviceType: "Mobile Application Development",
+  keywords: [
+    "mobile app development company",
+    "Flutter app development",
+    "React Native app development",
+    "iOS app development India",
+    "Android app development company",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Services",
+    sectionPath: "/services",
+    pageName: "Mobile Development",
+    pagePath: path,
+  }),
+  faqs: content.faqs,
 };
 
-export default function MobileDevelopmentPage() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Services", item: "/services" },
-    { name: "Mobile Development", item: "/services/mobile-development" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function MobileDevelopmentPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...serviceSchema(content.title, content.description, "/services/mobile-development"), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(content.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <ServicePageClient content={content} />
     </>
   );

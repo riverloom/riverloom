@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { trackConversion } from "@/lib/analytics";
 import {
   motion,
   useInView,
@@ -1312,6 +1313,7 @@ function ContactSection({ phase }: { phase: NonNullable<(typeof processPhases)[n
   const isInView = useInView(sectionRef, { once: true, margin: "-60px" });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const companyRef = useRef<HTMLInputElement>(null);
@@ -1332,11 +1334,22 @@ function ContactSection({ phase }: { phase: NonNullable<(typeof processPhases)[n
           message: `Company: ${companyRef.current?.value || ""}\nBudget: ${budgetRef.current?.value || ""}\n\n${messageRef.current?.value || ""}`,
         }),
       });
+      // Previously this showed the success state even when the API rejected the
+      // submission, so a failed enquiry looked like a delivered lead. Only
+      // claim success once the backend has actually accepted it.
+      if (!res.ok) {
+        setSubmitted(false);
+        setSubmitError("We couldn't send your message. Please try again or email contact@riverloom.in.");
+        return;
+      }
       await res.json();
       setSubmitted(true);
+      setSubmitError("");
+      trackConversion("contactForm", `process:${phase.id}`);
       setTimeout(() => setSubmitted(false), 4000);
     } catch {
       setSubmitted(false);
+      setSubmitError("Unable to reach the server. Please check your connection and try again.");
     } finally {
       setSubmitting(false);
     }
@@ -1431,6 +1444,12 @@ function ContactSection({ phase }: { phase: NonNullable<(typeof processPhases)[n
                     </>
                   )}
                 </motion.button>
+
+                {submitError && (
+                  <p role="alert" className="mt-4 text-center text-[14px] font-semibold" style={{ color: "#B4453C" }}>
+                    {submitError}
+                  </p>
+                )}
               </form>
             </motion.div>
           </div>

@@ -1,28 +1,43 @@
-import { Metadata } from "next";
 import { getSolution } from "@/data/solutions";
 import SolutionPageClient from "@/components/solutions/SolutionPageClient";
-import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const solution = getSolution("performance")!;
+const path = "/solutions/performance";
 
-export const metadata: Metadata = {
-  title: "Performance & SEO Excellence | RiverLoom",
-  description: "Sub-100ms responses, 95+ Lighthouse scores, and Core Web Vitals that search engines reward.",
-  openGraph: { title: "Performance & SEO Excellence | RiverLoom", description: solution.heroDescription, type: "website" },
-  twitter: { card: "summary_large_image", title: "Performance & SEO Excellence | RiverLoom", description: solution.heroDescription },
+const seo = {
+  title: "Performance & SEO Excellence — RiverLoom",
+  description:
+    "Sub-100ms responses, 95+ Lighthouse scores, and Core Web Vitals that search engines reward. We build experiences users love and algorithms rank.",
+  path,
+  name: solution.title,
+  serviceType: "Web Performance and Technical SEO",
+  keywords: [
+    "Core Web Vitals optimization",
+    "technical SEO services",
+    "Lighthouse performance audit",
+    "website speed optimization India",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Solutions",
+    sectionPath: "/solutions",
+    pageName: solution.title,
+    pagePath: path,
+  }),
+  faqs: solution.faqs,
 };
 
-export default function Page() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Solutions", item: "/solutions" },
-    { name: "Performance & SEO Excellence", item: "/solutions/performance" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(solution.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <SolutionPageClient solution={solution} />
     </>
   );

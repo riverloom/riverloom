@@ -1,29 +1,43 @@
-import { Metadata } from "next";
 import { serviceContents } from "@/data/service-content";
 import ServicePageClient from "@/components/ui/ServicePageClient";
-import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  detailBreadcrumbs,
+  servicePageJsonLd,
+  servicePageMetadata,
+} from "@/lib/service-seo";
 
 const content = serviceContents["digital-marketing"];
+const path = "/services/digital-marketing";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing & Ad Campaign Management — RiverLoom",
-  description: "Create, manage, and optimize high-converting ad campaigns across Meta, Google, and beyond — blending creative strategy with performance analytics to maximize ROAS.",
-  openGraph: { title: "Digital Marketing Services — RiverLoom", description: "Data-driven ad campaigns that maximize ROAS.", type: "website" as const },
-  twitter: { card: "summary_large_image", title: "Digital Marketing Services — RiverLoom", description: "Data-driven ad campaigns that maximize ROAS." },
+const seo = {
+  title: content.metaTitle,
+  description: content.metaDesc,
+  path,
+  name: content.title,
+  serviceType: "Digital Marketing and Performance Advertising",
+  keywords: [
+    "digital marketing agency India",
+    "Google Ads management",
+    "Meta ads management",
+    "performance marketing agency",
+    "SEO services India",
+  ],
+  breadcrumbs: detailBreadcrumbs({
+    sectionName: "Services",
+    sectionPath: "/services",
+    pageName: "Digital Marketing",
+    pagePath: path,
+  }),
+  faqs: content.faqs,
 };
 
-export default function DigitalMarketingPage() {
-  const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Services", item: "/services" },
-    { name: "Digital Marketing", item: "/services/digital-marketing" },
-  ];
+export const metadata = servicePageMetadata(seo);
 
+export default function DigitalMarketingPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...breadcrumbSchema(breadcrumbs), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...serviceSchema(content.title, content.description, "/services/digital-marketing"), "@context": "https://schema.org" }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...faqSchema(content.faqs), "@context": "https://schema.org" }) }} />
+      <JsonLd data={servicePageJsonLd(seo)} />
       <ServicePageClient content={content} />
     </>
   );

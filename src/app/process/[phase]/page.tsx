@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { processPhases } from "@/data/processPhases";
 import PhaseDetailClient from "@/components/sections/process/PhaseDetailClient";
+import { createMetadata } from "@/lib/metadata";
 
 interface Props {
   params: Promise<{ phase: string }>;
@@ -18,13 +19,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const phase = processPhases.find((p) => p.id === resolvedParams.phase);
 
   if (!phase) {
-    return { title: "Phase Not Found — RiverLoom" };
+    return createMetadata({
+      title: "Phase Not Found — RiverLoom",
+      description: "The requested process phase could not be found.",
+      path: `/process/${resolvedParams.phase}`,
+      absoluteTitle: true,
+      noIndex: true,
+    });
   }
 
-  return {
+  return createMetadata({
     title: `${phase.title} Phase — RiverLoom Development Process`,
     description: phase.description,
-  };
+    path: `/process/${phase.id}`,
+    absoluteTitle: true,
+    keywords: [
+      `${phase.title} phase`,
+      phase.subtitle,
+      "software development process",
+      "RiverLoom process",
+    ],
+  });
 }
 
 export default async function PhasePage({ params }: Props) {

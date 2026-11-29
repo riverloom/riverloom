@@ -13,6 +13,7 @@ import {
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { trackConversion } from "@/lib/analytics";
 
 interface FormData {
   name: string;
@@ -61,6 +62,9 @@ export default function ContactPageClient() {
         return;
       }
       setServerState({ status: "success", message: json.message });
+      // Fire only after the backend confirms the lead was accepted. The helper
+      // dedupes per session and no-ops when no conversion label is configured.
+      trackConversion("contactForm");
       reset();
     } catch {
       setServerState({
