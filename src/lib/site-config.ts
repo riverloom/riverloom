@@ -116,7 +116,7 @@ export const googleAdsConfig = {
   clarityId: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "",
   /** Conversion labels — obtain from Google Ads → Goals → Conversions → Tag setup */
   conversionLabels: {
-    contactForm: process.env.NEXT_PUBLIC_GADS_LABEL_CONTACT || "",
+    contactForm: process.env.NEXT_PUBLIC_GADS_LABEL_CONTACT || "EQsICJK7hdsZEIO_26sq",
     consultationBooking: process.env.NEXT_PUBLIC_GADS_LABEL_BOOKING || "",
     quoteRequest: process.env.NEXT_PUBLIC_GADS_LABEL_QUOTE || "",
     phoneClick: process.env.NEXT_PUBLIC_GADS_LABEL_PHONE || "",

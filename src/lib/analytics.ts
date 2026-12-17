@@ -18,7 +18,7 @@ export type EngagementAction =
   | "booking_click"
   | "social_click";
 
-/** Lead conversions that must fire at most once per session. */
+/** Lead conversion retry guard (same submission only) expires after one day. */
 const DEDUPE_STORAGE_KEY = "rl_conv_fired";
 
 function isBrowser(): boolean {
@@ -92,7 +92,8 @@ export function trackConversion(action: ConversionAction, slug = "default"): boo
   if (!isTrackingReady()) return false;
 
   const dedupeKey = `${action}:${slug}`;
-  if (hasFired(dedupeKey)) return false;
+  const previous = readFired()[dedupeKey];
+  if (previous && Date.now() - previous < 24 * 60 * 60 * 1000) return false;
 
   const gtag = window.gtag;
   if (typeof gtag !== "function") return false;

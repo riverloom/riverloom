@@ -68,7 +68,7 @@ export default function PremiumFinalCTA() {
                 animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               />
-              Let's Build Together
+              Let&apos;s Build Together
             </motion.div>
 
             {/* Heading */}
@@ -92,7 +92,7 @@ export default function PremiumFinalCTA() {
               animate={iv ? { opacity: 1 } : {}}
               transition={{ delay: 0.4, duration: 0.5 }}
             >
-              Let's discuss how we can help bring your vision to life.
+              Let&apos;s discuss how we can help bring your vision to life.
               Every project starts with a conversation.
             </motion.p>
 

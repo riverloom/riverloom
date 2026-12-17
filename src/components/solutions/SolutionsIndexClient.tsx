@@ -47,17 +47,17 @@ export default function SolutionsIndexClient() {
           </motion.span>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 1, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6, ease: EASE }}
             className="mb-5 max-w-3xl text-[clamp(2.5rem,5.5vw,4.5rem)] font-black leading-[1.04] tracking-[-0.04em] text-[var(--color-text)]"
           >
             Engineering solutions,{" "}
-            <span className="text-[var(--color-accent)]">not service menus</span>
+            <span className="text-[#087443]">not service menus</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
             className="max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]"
@@ -98,21 +98,21 @@ export default function SolutionsIndexClient() {
                       )}
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-5 w-5 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]"
+                        className="h-5 w-5 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#087443]"
                       />
                     </div>
 
-                    <h2 className="mb-1.5 text-xl font-bold leading-snug text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent)]">
+                    <h2 className="mb-1.5 text-xl font-bold leading-snug text-[var(--color-text)] transition-colors group-hover:text-[#087443]">
                       {solution.title}
                     </h2>
-                    <p className="mb-3 text-sm font-medium italic text-[var(--color-accent)]">
+                    <p className="mb-3 text-sm font-medium italic text-[#087443]">
                       {solution.tagline}
                     </p>
                     <p className="mb-6 flex-1 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
                       {solution.heroDescription}
                     </p>
 
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)]">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#087443]">
                       Explore this solution
                       <span aria-hidden="true">→</span>
                     </span>
@@ -137,7 +137,7 @@ export default function SolutionsIndexClient() {
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-[var(--color-accent-light)]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-8 py-4 font-semibold text-[#081C15] transition-all duration-300 hover:bg-[var(--color-accent-light)]"
             >
               Start a conversation
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

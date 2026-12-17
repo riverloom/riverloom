@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   return createMetadata({
     title: `${product.name} — ${product.category} Case Study | RiverLoom`,
-    description: product.description,
+    description: `${product.name}: ${product.description}`,
     path: productPath(product.slug),
     keywords: [
       product.name,

@@ -32,15 +32,15 @@ export default function WorkDetailClient({ product }: { product: Product }) {
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-10">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-tertiary)]">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-[#526159]">
               <li>
-                <Link href="/" className="transition-colors hover:text-[var(--color-accent)]">
+                <Link href="/" className="transition-colors hover:text-[#087443]">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/work" className="transition-colors hover:text-[var(--color-accent)]">
+                <Link href="/work" className="transition-colors hover:text-[#087443]">
                   Work
                 </Link>
               </li>
@@ -57,7 +57,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
                 <span className="badge-premium inline-flex">{product.category}</span>
                 <span
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
-                  style={{ background: `${product.accent}14`, color: product.accent }}
+                  style={{ background: `${product.accent}14`, color: "#526159" }}
                 >
                   <span
                     aria-hidden="true"
@@ -69,7 +69,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
               </div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 1, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE }}
                 className="mb-4 text-[clamp(2.25rem,5vw,4rem)] font-black leading-[1.05] tracking-[-0.04em] text-[var(--color-text)]"
@@ -78,7 +78,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.6, ease: EASE }}
                 className="mb-5 max-w-2xl text-xl italic"
@@ -88,7 +88,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
               </motion.p>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.18, duration: 0.6, ease: EASE }}
                 className="max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]"
@@ -104,7 +104,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-[var(--color-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)]"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-6 py-3 font-semibold text-[#081C15] transition-all duration-300 hover:bg-[var(--color-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)]"
                     >
                       {link.label}
                       <ExternalLink aria-hidden="true" className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
                   className="h-12 w-12 flex-shrink-0 rounded-xl object-contain"
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-base font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent)]">
+                  <h3 className="truncate text-base font-bold text-[var(--color-text)] transition-colors group-hover:text-[#087443]">
                     {other.name}
                   </h3>
                   <p className="truncate text-sm text-[var(--color-text-secondary)]">
@@ -287,7 +287,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
                 </div>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]"
+                  className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#087443]"
                 />
               </Link>
             ))}
@@ -303,7 +303,7 @@ export default function WorkDetailClient({ product }: { product: Product }) {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-[var(--color-accent-light)]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-8 py-4 font-semibold text-[#081C15] transition-all duration-300 hover:bg-[var(--color-accent-light)]"
             >
               Start a conversation
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -341,7 +341,7 @@ function Section({
         transition={{ duration: 0.5, ease: EASE }}
         className="mx-auto max-w-[1000px] px-5 md:px-10"
       >
-        <h2 className="mb-6 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]">
+        <h2 className="mb-6 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]">
           {title}
         </h2>
         {children}

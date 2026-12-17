@@ -1,4 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
+
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
@@ -139,8 +141,8 @@ function HeroIllustration({ pageKey }: { pageKey: LegalPageKey }) {
 
 /* ─── Particles ─── */
 function LegalParticles() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useHydrated();
+
   if (!mounted) return null;
   const s = (n: number) => { const x = Math.sin(n * 9301 + 49297) * 49297; return x - Math.floor(x); };
   return (

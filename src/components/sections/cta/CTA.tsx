@@ -157,9 +157,9 @@ function TimelineStep({
       </div>
 
       <div className="pb-8">
-        <h4 className="text-[15px] font-bold text-[var(--ink)] group-hover:text-[var(--color-accent)] transition-colors duration-300">
+        <h3 className="text-[15px] font-bold text-[var(--ink)] group-hover:text-[var(--color-accent)] transition-colors duration-300">
           {step.title}
-        </h4>
+        </h3>
         <p className="text-[13px] text-[var(--ink-muted)] mt-0.5 leading-relaxed max-w-[200px]">
           {step.desc}
         </p>
@@ -285,7 +285,7 @@ export default function CTA() {
                 >
                   <span className="badge-premium text-[11px] tracking-[0.12em] uppercase font-semibold inline-flex">
                     <span className="w-[5px] h-[5px] rounded-full bg-[var(--color-accent)] animate-pulse mr-2" />
-                    Let's Build Together
+                    Let&apos;s Build Together
                   </span>
                 </motion.div>
 
@@ -307,7 +307,7 @@ export default function CTA() {
                   transition={{ delay: 0.35, duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
                   className="mt-5 text-[17px] md:text-[20px] lg:text-[22px] leading-relaxed text-[var(--ink-dim)] max-w-lg"
                 >
-                  Let's discuss how RiverLoom can engineer your next breakthrough product. A quick call — no pitch, just possibilities.
+                  Let&apos;s discuss how RiverLoom can engineer your next breakthrough product. A quick call — no pitch, just possibilities.
                 </motion.p>
 
                 {/* CTA Button — Book Free Consultation */}

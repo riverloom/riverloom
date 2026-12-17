@@ -44,7 +44,7 @@ import {
   Calendar,
   ChevronRight,
   ChevronLeft,
-  Image,
+  Image as ImageIcon,
   Table,
 } from "lucide-react";
 import { processPhases, getPhaseIndex } from "@/data/processPhases";
@@ -635,7 +635,7 @@ function BrowserWindow({
                 {type === "chart" || type === "perf" || type === "monitor" || type === "analytics" ? <BarChart3 className="h-4 w-4" style={{ color: C.emerald }} /> :
                  type === "table" || type === "schema" ? <Table className="h-4 w-4" style={{ color: C.emerald }} /> :
                  type === "grid" || type === "cards" || type === "design" ? <Layout className="h-4 w-4" style={{ color: C.emerald }} /> :
-                 type === "landing" || type === "mobile" || type === "prototype" ? <Image className="h-4 w-4" style={{ color: C.emerald }} /> :
+                 type === "landing" || type === "mobile" || type === "prototype" ? <ImageIcon className="h-4 w-4" style={{ color: C.emerald }} /> :
                  type === "arch" || type === "api" || type === "deploy" || type === "cicd" ? <Server className="h-4 w-4" style={{ color: C.emerald }} /> :
                  <FileText className="h-4 w-4" style={{ color: C.emerald }} />}
               </motion.div>
@@ -1377,10 +1377,10 @@ function ContactSection({ phase }: { phase: NonNullable<(typeof processPhases)[n
                 <Send className="h-6 w-6" style={{ color: C.emerald }} />
               </div>
               <h3 className="font-bold tracking-[-0.02em] mb-4" style={{ ...display, fontSize: "clamp(2rem, 3.5vw, 3rem)", color: C.ink }}>
-                Let's Build Something Exceptional
+                Let&apos;s Build Something Exceptional
               </h3>
               <p className="text-[18px] leading-relaxed mb-8" style={{ color: C.muted }}>
-                Tell us about your project and we'll craft a tailored approach for your {phase.title.toLowerCase()} needs.
+                Tell us about your project and we&apos;ll craft a tailored approach for your {phase.title.toLowerCase()} needs.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-3">
@@ -1432,7 +1432,7 @@ function ContactSection({ phase }: { phase: NonNullable<(typeof processPhases)[n
                     <><Check className="h-5 w-5" />Message Sent!</>
                   ) : (
                     <>
-                      <span>Let's Build Something Amazing</span>
+                      <span>Let&apos;s Build Something Amazing</span>
                       <Send className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                       <motion.div
                         className="absolute inset-0 rounded-full"
@@ -1580,7 +1580,7 @@ export default function PhaseDetailClient({ phaseId }: { phaseId: string }) {
       <section className="flex min-h-screen items-center justify-center" style={{ background: C.bg }}>
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4" style={{ ...display, color: C.ink }}>Phase Not Found</h1>
-          <p className="mb-8 text-lg" style={{ color: C.muted }}>The phase you're looking for doesn't exist.</p>
+          <p className="mb-8 text-lg" style={{ color: C.muted }}>The phase you&apos;re looking for doesn&apos;t exist.</p>
           <Link href="/" className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-[16px] font-semibold text-white shadow-lg" style={{ background: C.emerald }}>
             <ArrowLeft className="h-5 w-5" />Back to Home
           </Link>

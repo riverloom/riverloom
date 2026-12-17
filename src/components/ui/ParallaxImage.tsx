@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -36,7 +37,9 @@ export default function ParallaxImage({
         className="relative h-full w-full"
         style={{ y: springY }}
       >
-        <img
+        <Image
+          fill
+          sizes="100vw"
           src={src}
           alt={alt}
           className="h-full w-full object-cover"

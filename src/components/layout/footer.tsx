@@ -56,6 +56,7 @@ const SERVICES_COLUMN: NavColumnData = {
 const COMPANY_COLUMN: NavColumnData = {
   title: "Company",
   links: [
+    { label: "Solutions", href: "/solutions" },
     { label: "About", href: "/about" },
     { label: "Work", href: "/work" },
     { label: "Process", href: "/process" },
@@ -816,7 +817,7 @@ export default function Footer() {
               <div className="flex items-center gap-4">
                 {/* Designed & Developed by RedGobble */}
                 <a
-                  href="https://redgobble.com"
+                  href="https://redgobble.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[13px] md:text-[14px] font-medium text-[rgba(255,255,255,0.25)] hover:text-[#16C47F] transition-colors duration-300 whitespace-nowrap"

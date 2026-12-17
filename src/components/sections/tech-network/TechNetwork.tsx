@@ -1,4 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
+
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
@@ -27,12 +29,10 @@ export default function TechNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isInView = useInView(sectionRef, { once: false, margin: "-20%" });
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
 
   // Canvas animation for connection lines
   useEffect(() => {

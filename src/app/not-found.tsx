@@ -38,7 +38,7 @@ export default function NotFound() {
           transition={{ delay: 0.3, duration: 0.5 }}
           className="text-[var(--color-text-secondary)] max-w-md mx-auto mb-8"
         >
-          This page doesn't exist or has been moved. Let's get you back on track.
+          This page doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
         </motion.p>
 
         <motion.div

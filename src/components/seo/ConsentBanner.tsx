@@ -53,7 +53,7 @@ export default function ConsentBanner() {
             campaigns. Nothing is set until you choose. Read our{" "}
             <Link
               href="/privacy-policy"
-              className="font-medium text-[#169B62] underline decoration-[#169B62]/40 underline-offset-2 hover:decoration-[#169B62]"
+              className="font-medium text-[#087443] underline decoration-[#169B62]/40 underline-offset-2 hover:decoration-[#169B62]"
             >
               privacy policy
             </Link>
@@ -70,7 +70,7 @@ export default function ConsentBanner() {
             <button
               type="button"
               onClick={() => decide("granted")}
-              className="order-1 rounded-full bg-[#169B62] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1FC77E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#081C15] sm:order-2"
+              className="order-1 rounded-full bg-[#169B62] px-6 py-2.5 text-[14px] font-semibold text-[#081C15] transition-colors hover:bg-[#1FC77E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#081C15] sm:order-2"
             >
               Accept
             </button>

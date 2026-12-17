@@ -28,10 +28,10 @@ function HeroSection() {
   return (
     <section ref={ref} className="relative pt-24 md:pt-32 pb-8 md:pb-12 overflow-hidden">
       <div className="container-main">
-        <motion.div className="max-w-3xl" initial={{ opacity: 0, y: 30 }} animate={iv ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}>
+        <motion.div className="max-w-3xl" initial={{ opacity: 1, y: 30 }} animate={iv ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}>
           <motion.div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] mb-4"
-            style={{ backgroundColor: "#E8F7EF", color: "#169B62", border: "1px solid rgba(22,155,98,0.15)" }}
+            style={{ backgroundColor: "#E8F7EF", color: "#087443", border: "1px solid rgba(22,155,98,0.15)" }}
             initial={{ opacity: 0, y: 10 }} animate={iv ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1, duration: 0.5 }}
           >
@@ -52,7 +52,7 @@ function HeroSection() {
                 href="https://cal.com/riverloom-private-limited-1jnzbi/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#081C15]"
                 style={{ backgroundColor: "#169B62", boxShadow: "0 4px 20px rgba(22,155,98,0.35)" }}
               >
                 Book Free Consultation <Calendar className="w-4 h-4" />
@@ -110,7 +110,7 @@ function ServiceContent({ service }: { service: typeof premiumServices[0] }) {
       {/* Badge */}
       <motion.div
         className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.15em] mb-2.5"
-        style={{ backgroundColor: `${service.accent}10`, color: service.accentLight, border: `1px solid ${service.accent}15` }}
+        style={{ backgroundColor: `${service.accent}10`, color: "#087443", border: `1px solid ${service.accent}15` }}
         initial={{ opacity: 0, y: 8 }} animate={iv ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
       >
         <motion.span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: service.accentLight }} animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} />
@@ -170,7 +170,7 @@ function ServiceContent({ service }: { service: typeof premiumServices[0] }) {
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
           <Link
             href={service.ctaPrimaryHref}
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[12px] font-semibold text-white transition-all duration-300"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[12px] font-semibold text-[#081C15] transition-all duration-300"
             style={{ backgroundColor: service.accent, boxShadow: `0 4px 16px ${service.accent}30` }}
           >
             <span>{service.ctaPrimary}</span>

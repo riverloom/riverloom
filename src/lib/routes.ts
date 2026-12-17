@@ -147,11 +147,10 @@ function assertRoutesHavePages(routes: PublicRoute[]): void {
       path.join(appDir, ...segments, "page.tsx"),
     );
     const hasDynamicPage = segments.some((_segment, index) =>
-      fs.existsSync(path.join(appDir, ...segments.slice(0, index), "[slug]", "page.tsx")),
+      ["[slug]", "[phase]"].some((parameter) => fs.existsSync(path.join(appDir, ...segments.slice(0, index), parameter, "page.tsx"))),
     );
 
     if (!hasStaticPage && !hasDynamicPage) {
-      // eslint-disable-next-line no-console
       console.warn(`[routes] Sitemap entry "${route.path}" has no matching page.`);
     }
   }

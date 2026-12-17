@@ -141,7 +141,7 @@ function ContactForm({ serviceTitle }: { serviceTitle: string }) {
         </div>
         <div>
           <label className="block text-[15px] font-medium text-[var(--color-text)] mb-1.5">Budget Range</label>
-          <select value={form.budget} onChange={(e) => updateField("budget", e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] text-[16px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
+          <select aria-label="Budget Range" value={form.budget} onChange={(e) => updateField("budget", e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] text-[16px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
             <option value="">Select budget</option>
             <option value="under-10k">Under ₹10K</option>
             <option value="10k-25k">₹10K – ₹25K</option>
@@ -153,7 +153,7 @@ function ContactForm({ serviceTitle }: { serviceTitle: string }) {
         </div>
         <div>
           <label className="block text-[15px] font-medium text-[var(--color-text)] mb-1.5">Timeline</label>
-          <select value={form.timeline} onChange={(e) => updateField("timeline", e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] text-[16px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
+          <select aria-label="Timeline" value={form.timeline} onChange={(e) => updateField("timeline", e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] text-[16px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
             <option value="">Select timeline</option>
             <option value="asap">ASAP</option>
             <option value="1-2-months">1–2 Months</option>
@@ -171,7 +171,7 @@ function ContactForm({ serviceTitle }: { serviceTitle: string }) {
           <button
             type="submit"
             disabled={status === "loading" || status === "success"}
-            className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-[16px] hover:bg-[var(--color-accent-light)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[var(--color-accent)] text-[#081C15] font-semibold text-[16px] hover:bg-[var(--color-accent-light)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {status === "loading" && <Loader2 className="w-5 h-5 animate-spin" />}
             {status === "success" && <Check className="w-5 h-5" />}
@@ -180,7 +180,7 @@ function ContactForm({ serviceTitle }: { serviceTitle: string }) {
           </button>
           {status === "success" && (
             <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-[var(--color-accent)] mt-3 font-medium">
-              Thank you! We'll be in touch within 24 hours.
+              Thank you! We&apos;ll be in touch within 24 hours.
             </motion.p>
           )}
           {status === "error" && (
@@ -415,10 +415,10 @@ export default function ServicePageClient({ content }: { content: ServiceContent
               <span className="w-[5px] h-[5px] rounded-full bg-[var(--color-accent)] mr-2" />
               {c.shortTitle}
             </motion.span>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }} className="text-[clamp(42px,5.5vw,76px)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--ink)] mb-6">
+            <motion.h1 initial={{ opacity: 1, y: 30 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }} className="text-[clamp(42px,5.5vw,76px)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--ink)] mb-6">
               {c.title}
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2, duration: 0.5, ease: [0.19, 1, 0.22, 1] }} className="text-[20px] md:text-[24px] leading-relaxed text-[var(--ink-dim)] max-w-2xl mb-8">
+            <motion.p initial={{ opacity: 1, y: 16 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2, duration: 0.5, ease: [0.19, 1, 0.22, 1] }} className="text-[20px] md:text-[24px] leading-relaxed text-[var(--ink-dim)] max-w-2xl mb-8">
               {c.description}
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3, duration: 0.5, ease: [0.19, 1, 0.22, 1] }} className="flex flex-col sm:flex-row gap-4">
@@ -426,7 +426,7 @@ export default function ServicePageClient({ content }: { content: ServiceContent
                 href={BOOKING_URL}
                 target={BOOKING_ATTRS.target}
                 rel={BOOKING_ATTRS.rel}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-[#081C15] hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
                 Book Free Consultation
                 <Calendar className="w-5 h-5" />
@@ -483,13 +483,13 @@ export default function ServicePageClient({ content }: { content: ServiceContent
             Ready to get started?
           </h3>
           <p className="text-[17px] text-[var(--ink-dim)] mb-7 max-w-xl mx-auto">
-            Let's discuss your project and find the right solution for your business — no commitment required.
+            Let&apos;s discuss your project and find the right solution for your business — no commitment required.
           </p>
           <a
             href={BOOKING_URL}
             target={BOOKING_ATTRS.target}
             rel={BOOKING_ATTRS.rel}
-            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-[#081C15] hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
           >
             Book Free Consultation
             <Calendar className="w-5 h-5" />
@@ -532,7 +532,7 @@ export default function ServicePageClient({ content }: { content: ServiceContent
             href={BOOKING_URL}
             target={BOOKING_ATTRS.target}
             rel={BOOKING_ATTRS.rel}
-            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-[#081C15] hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
           >
             Book Free Consultation
             <Calendar className="w-5 h-5" />
@@ -570,16 +570,16 @@ export default function ServicePageClient({ content }: { content: ServiceContent
           className="max-w-3xl mx-auto text-center"
         >
           <h3 className="text-[clamp(28px,3vw,40px)] font-bold text-[var(--ink)] leading-[1.15] mb-4">
-            Let's build something great together
+            Let&apos;s build something great together
           </h3>
           <p className="text-[17px] text-[var(--ink-dim)] mb-7 max-w-xl mx-auto">
-            Whether you're launching a new product or scaling an existing one, our team is ready to help.
+            Whether you&apos;re launching a new product or scaling an existing one, our team is ready to help.
           </p>
           <a
             href={BOOKING_URL}
             target={BOOKING_ATTRS.target}
             rel={BOOKING_ATTRS.rel}
-            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[16px] font-semibold bg-[var(--color-accent)] text-[#081C15] hover:bg-[var(--color-accent-light)] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
           >
             Book Free Consultation
             <Calendar className="w-5 h-5" />

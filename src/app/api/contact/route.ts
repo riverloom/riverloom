@@ -37,13 +37,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const contactEmail = process.env.CONTACT_EMAIL || "contact@riverloom.in";
+    const contactEmail = process.env.CONTACT_EMAIL;
 
     const resend = getResend();
-    if (resend) {
-      await resend.emails.send({
-        from: `RiverLoom Website <onboarding@resend.dev>`,
+    const sender = process.env.CONTACT_FROM_EMAIL;
+    if (!resend || !sender || !contactEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+      return NextResponse.json({ error: "Contact delivery is temporarily unavailable. Please email us directly." }, { status: 503 });
+    }
+    {
+      const delivery = await resend.emails.send({
+        from: sender,
         to: [contactEmail],
+        replyTo: email.trim(),
         subject: `New enquiry from ${name} — ${projectType}`,
         text: [
           `Name: ${name}`,
@@ -52,11 +57,13 @@ export async function POST(request: NextRequest) {
           `Message:\n${message}`,
         ].join("\n\n"),
       });
+      if (delivery.error) throw new Error("Contact delivery failed");
     }
 
     return NextResponse.json(
       {
         success: true,
+        submissionId: crypto.randomUUID(),
         message:
           "Thanks for reaching out! We'll get back to you within 24 hours.",
       },

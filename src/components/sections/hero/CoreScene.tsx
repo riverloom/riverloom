@@ -110,11 +110,12 @@ export default function CoreScene() {
       );
       camera.position.set(0, 0, 9.5);
 
-      const renderer = new THREE.WebGLRenderer({
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try { renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      }); } catch { return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       el.appendChild(renderer.domElement);
 
@@ -122,7 +123,7 @@ export default function CoreScene() {
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      const coreGeo = new THREE.IcosahedronGeometry(2.5, 64);
+      const coreGeo = new THREE.IcosahedronGeometry(2.5, window.innerWidth < 768 ? 32 : 64);
       const coreMat = new THREE.ShaderMaterial({
         vertexShader,
         fragmentShader,
@@ -189,13 +190,17 @@ export default function CoreScene() {
       };
       window.addEventListener("resize", handleResize);
 
-      const clock = new THREE.Clock();
+      const startedAt = performance.now();
+      let visible = true;
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+      observer.observe(el);
       let animationId = 0;
 
       const animate = () => {
         if (destroyed) return;
-        animationId = requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
+        if (!reduceMotion) animationId = requestAnimationFrame(animate);
+        if (!visible || document.hidden) return;
+        const t = (performance.now() - startedAt) / 1000;
 
         if (!reduceMotion) {
           coreMat.uniforms.uTime.value = t;
@@ -219,6 +224,7 @@ export default function CoreScene() {
       currentCleanupRef.current = () => {
         destroyed = true;
         cancelAnimationFrame(animationId);
+        observer.disconnect();
         window.removeEventListener("mousemove", handleMouse);
         window.removeEventListener("resize", handleResize);
         renderer.dispose();
@@ -232,7 +238,7 @@ export default function CoreScene() {
           el.removeChild(renderer.domElement);
         }
       };
-    })();
+    })().catch(() => { currentCleanupRef.current?.(); });
 
     return () => {
       destroyed = true;

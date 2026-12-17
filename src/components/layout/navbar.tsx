@@ -68,9 +68,11 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  useEffect(() => {
+  const [previousPath, setPreviousPath] = useState(pathname);
+  if (previousPath !== pathname) {
+    setPreviousPath(pathname);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   const isActive = (href: string) => pathname === href;
 
@@ -93,7 +95,7 @@ export default function Navbar() {
               "rounded-full",
               scrolled
                 ? "bg-[#0D0D0D]/85 backdrop-blur-2xl saturate-[1.8] shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
-                : "bg-[#0D0D0D]/60 backdrop-blur-xl saturate-[1.4] shadow-[0_4px_24px_rgba(0,0,0,0.3)]",
+                : "bg-[#0D0D0D]/90 backdrop-blur-xl saturate-[1.4] shadow-[0_4px_24px_rgba(0,0,0,0.3)]",
               "border border-[#1F1F1F]"
             )}
           >
@@ -189,7 +191,7 @@ export default function Navbar() {
                       "px-6 py-2.5 rounded-full text-base font-semibold",
                       "overflow-hidden",
                       "bg-[#169B62]",
-                      "text-white",
+                      "text-[#081C15]",
                       "shadow-[0_4px_16px_rgba(22,155,98,0.3)]",
                       "hover:shadow-[0_8px_32px_rgba(22,155,98,0.5)]",
                       "hover:bg-[#1FC77E]",
@@ -215,6 +217,8 @@ export default function Navbar() {
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="md:hidden relative z-50 w-10 h-10 flex items-center justify-center rounded-full border border-[#1F1F1F] bg-[#0D0D0D]/80 backdrop-blur-sm"
+                aria-expanded={mobileOpen}
+                onKeyDown={(event) => { if (event.key === "Escape") setMobileOpen(false); }}
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
               >
                 <AnimatePresence mode="wait">
@@ -319,7 +323,7 @@ export default function Navbar() {
                     "group relative inline-flex items-center gap-3",
                     "px-8 py-3.5 rounded-full text-lg font-semibold",
                     "bg-[#169B62]",
-                    "text-white shadow-[0_4px_24px_rgba(22,155,98,0.3)]",
+                    "text-[#081C15] shadow-[0_4px_24px_rgba(22,155,98,0.3)]",
                     "hover:shadow-[0_8px_40px_rgba(22,155,98,0.4)] hover:bg-[#1FC77E]",
                     "transition-all duration-300"
                   )}

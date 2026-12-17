@@ -280,13 +280,13 @@ export default function Hero() {
 
           {/* Heading — two lines */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 1, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1], delay: 0.1 }}
             className="text-[clamp(36px,7vw,88px)] leading-[1.06] tracking-[-0.03em] text-white mb-5 sm:mb-4 font-bold"
           >
             Engineering{" "}
-            <span className="block md:inline">Tomorrow'</span>
+            <span className="block md:inline">Tomorrow&apos;</span>
             <span className="block -mt-1 md:inline md:mt-0">s Digital Future</span>
           </motion.h1>
 
@@ -302,7 +302,7 @@ export default function Hero() {
 
           {/* Description */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1], delay: 0.35 }}
             className="text-[17px] sm:text-[19px] leading-[1.8] text-[#B5B5B5] max-w-[700px] mb-12"
@@ -312,7 +312,7 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1], delay: 0.45 }}
             className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 flex-wrap justify-center"
@@ -322,7 +322,7 @@ export default function Hero() {
                 href={BOOKING_URL}
                 target={BOOKING_ATTRS.target}
                 rel={BOOKING_ATTRS.rel}
-                className="group inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[17px] font-semibold bg-[#169B62] text-white shadow-[0_4px_20px_rgba(22,155,98,0.3)] hover:shadow-[0_8px_40px_rgba(22,155,98,0.4)] hover:bg-[#1FC77E] hover:scale-[1.02] transition-all duration-300 ease-out-expo overflow-hidden relative"
+                className="group inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[17px] font-semibold bg-[#169B62] text-[#081C15] shadow-[0_4px_20px_rgba(22,155,98,0.3)] hover:shadow-[0_8px_40px_rgba(22,155,98,0.4)] hover:bg-[#1FC77E] hover:scale-[1.02] transition-all duration-300 ease-out-expo overflow-hidden relative"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out-expo bg-gradient-to-r from-transparent via-white/15 to-transparent" />
                 <span className="relative z-[1]">Book Free Consultation</span>

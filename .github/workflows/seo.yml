@@ -1,0 +1,40 @@
+name: SEO release checks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint -- --max-warnings 0
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:contact
+      - run: npm run test:bookings
+      - run: npm run build
+      - name: Validate production HTTP responses
+        shell: bash
+        run: |
+          npm run start > server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run seo:validate
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-results
+          path: |
+            seo-audit-results.json
+            server.log
+            reports/
+            test-results/

@@ -64,7 +64,7 @@ export default function ContactPageClient() {
       setServerState({ status: "success", message: json.message });
       // Fire only after the backend confirms the lead was accepted. The helper
       // dedupes per session and no-ops when no conversion label is configured.
-      trackConversion("contactForm");
+      trackConversion("contactForm", json.submissionId ?? "default");
       reset();
     } catch {
       setServerState({
@@ -88,10 +88,10 @@ export default function ContactPageClient() {
                 Get in Touch
               </span>
               <h1 className="text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight text-[var(--color-text)] mb-6">
-                Let's Start a Conversation
+                Let&apos;s Start a Conversation
               </h1>
               <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
-                Tell us about your project. We'll get back to you within 24 hours to schedule a discovery call.
+                Tell us about your project. We&apos;ll get back to you within 24 hours to schedule a discovery call.
               </p>
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function ContactPageClient() {
                       "w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-medium transition-all duration-300",
                       serverState.status === "loading"
                         ? "bg-[var(--color-accent)]/70 text-white cursor-not-allowed"
-                        : "bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-light)]"
+                        : "bg-[var(--color-accent)] text-[#081C15] hover:bg-[var(--color-accent-light)]"
                     )}
                   >
                     {serverState.status === "loading" ? (
@@ -256,6 +256,7 @@ export default function ContactPageClient() {
                     {serverState.status === "success" && (
                       <motion.div
                         key="success"
+                        role="status"
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
@@ -268,6 +269,7 @@ export default function ContactPageClient() {
                     {serverState.status === "error" && (
                       <motion.div
                         key="error"
+                        role="alert"
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
@@ -299,14 +301,14 @@ export default function ContactPageClient() {
                     ].map(({ icon: Icon, label, value, href }) => (
                       <div key={label} className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-lg bg-[var(--color-accent)]/10 flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5 text-[var(--color-accent)]" />
+                          <Icon className="w-5 h-5 text-[#087443]" />
                         </div>
                         <div>
                           <div className="text-sm text-[var(--color-text-secondary)]">{label}</div>
                           {href ? (
                             <a
                               href={href}
-                              className="font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors"
+                              className="font-medium text-[var(--color-text)] hover:text-[#087443] transition-colors"
                             >
                               {value}
                             </a>
@@ -330,7 +332,7 @@ export default function ContactPageClient() {
                       "Receive a tailored proposal",
                     ].map((step, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-[var(--color-accent)]/10 text-[#087443] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {i + 1}
                         </span>
                         <span className="text-[var(--color-text-secondary)]">{step}</span>

@@ -23,7 +23,7 @@ export default function CaseStudyLinks() {
     >
       <h2
         id="case-studies-heading"
-        className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]"
+        className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]"
       >
         Case studies
       </h2>
@@ -47,7 +47,7 @@ export default function CaseStudyLinks() {
                 className="h-11 w-11 flex-shrink-0 rounded-xl object-contain"
               />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent)]">
+                <span className="block truncate text-[15px] font-bold text-[var(--color-text)] transition-colors group-hover:text-[#087443]">
                   {product.name}
                 </span>
                 <span className="block truncate text-sm text-[var(--color-text-secondary)]">
@@ -56,7 +56,7 @@ export default function CaseStudyLinks() {
               </span>
               <ArrowUpRight
                 aria-hidden="true"
-                className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]"
+                className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#087443]"
               />
             </Link>
           </li>

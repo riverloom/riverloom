@@ -19,7 +19,7 @@ function useEffectOnce(cb: () => void, deps: unknown[]) {
       called.current = true;
       cb();
     }
-  }, deps);
+  }, [cb, deps]);
 }
 
 /* ─── ──────────────────────────────────────────────────

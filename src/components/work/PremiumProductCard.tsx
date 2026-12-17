@@ -351,14 +351,18 @@ export default function PremiumProductCard({ product, index, onSelect, size = "m
 
         {/* ─── FOOTER / ACTIONS ─── */}
         <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: "#EBE8E0" }}>
-          <motion.span
-            className="inline-flex items-center gap-1.5 text-sm font-semibold transition-all duration-300"
+          <motion.button
+            type="button"
+            onClick={(event) => { event.stopPropagation(); handleClick(); }}
+            aria-label={`View ${product.name} project details`}
+            aria-haspopup="dialog"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#169B62]"
             style={{ color: product.accent }}
             animate={{ gap: isHovered ? "8px" : "6px" }}
           >
             <span>View Details</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </motion.span>
+          </motion.button>
 
           <motion.div
             className="flex items-center gap-1.5"

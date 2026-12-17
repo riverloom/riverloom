@@ -288,23 +288,11 @@ function seededRandom(seed: number): number {
 }
 
 function Particles({ accent }: { accent: string }) {
-  const [data, setData] = useState<{ id: number; x: number; y: number; s: number; d: number; o: number }[]>([]);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const particles = Array.from({ length: 30 }, (_, i) => ({
-      id: i,
-      x: seededRandom(i * 7 + 1) * 100,
-      y: seededRandom(i * 13 + 3) * 100,
-      s: seededRandom(i * 5 + 9) * 2.5 + 1,
-      d: seededRandom(i * 11 + 2) * 12 + 8,
-      o: seededRandom(i * 3 + 5) * 0.03 + 0.01,
-    }));
-    setData(particles);
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
+  const data = Array.from({ length: 30 }, (_, i) => ({
+    id: i, x: seededRandom(i * 7 + 1) * 100, y: seededRandom(i * 13 + 3) * 100,
+    s: seededRandom(i * 5 + 9) * 2.5 + 1, d: seededRandom(i * 11 + 2) * 12 + 8,
+    o: seededRandom(i * 3 + 5) * 0.03 + 0.01,
+  }));
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" suppressHydrationWarning>
@@ -687,7 +675,7 @@ export default function Services() {
             transition={{ delay: 0.2, duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
             className="mt-6 text-[18px] md:text-[20px] lg:text-[22px] leading-relaxed text-[var(--ink-dim)] max-w-3xl mx-auto"
           >
-            Whether you're launching a startup, modernizing enterprise software, or
+            Whether you&apos;re launching a startup, modernizing enterprise software, or
             integrating AI into existing workflows, RiverLoom provides end-to-end
             engineering — from idea to long-term growth.
           </motion.p>

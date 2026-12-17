@@ -95,7 +95,6 @@ export function createMetadata(input: BuildMetadataInput): Metadata {
     /* ─── Core ─── */
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description,
-    ...(input.keywords ? { keywords: [...input.keywords] } : {}),
     applicationName: siteConfig.applicationName,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.creator,
@@ -199,7 +198,7 @@ export function buildMetadata(pageMeta: PageMeta, path: string): Metadata {
     ogTitle: pageMeta.ogTitle,
     ogDescription: pageMeta.ogDescription,
     ogImage: pageMeta.ogImage,
-    noIndex: pageMeta.robots ? !pageMeta.robots.includes("index") : false,
+    noIndex: pageMeta.robots ? pageMeta.robots.split(",").some((directive) => directive.trim() === "noindex") : false,
     absoluteTitle: pageMeta.title.includes(siteConfig.name),
   });
 }

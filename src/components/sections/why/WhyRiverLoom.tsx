@@ -580,7 +580,7 @@ export default function WhyRiverLoom() {
           style={{ fontSize: "clamp(1.125rem, 1.5vw, 1.5rem)" }}
         >
           We combine world-class engineering with strategic thinking and genuine
-          partnership — delivering products that don't just work, but dominate.
+          partnership — delivering products that don&apos;t just work, but dominate.
         </motion.p>
 
         {/* ─── CARDS GRID — 3 cols, 2 rows, equal height ─── */}
@@ -656,7 +656,7 @@ export default function WhyRiverLoom() {
             className="relative mx-auto mb-10 max-w-xl font-medium leading-relaxed text-[#6B6B6B]"
             style={{ fontSize: "clamp(0.9375rem, 1.1vw, 1.125rem)" }}
           >
-            Let's discuss your next AI platform, enterprise application, or
+            Let&apos;s discuss your next AI platform, enterprise application, or
             digital product. Every conversation starts with a strategy call.
           </p>
 

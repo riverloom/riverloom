@@ -1,3 +1,5 @@
+import Script from "next/script";
+import { googleTagBootstrap } from "@/lib/google-tag-bootstrap";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/layout/navbar";
@@ -36,6 +38,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <Script id="gtag-bootstrap" strategy="beforeInteractive">{googleTagBootstrap()}</Script>
         {/* ─── Resource hints — only for origins actually used ─── */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

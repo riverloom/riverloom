@@ -1,4 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
+
 
 import { useRef, useCallback, useState, useEffect, useMemo } from "react";
 import Image from "next/image";
@@ -117,20 +119,11 @@ const layoutById = new Map(allLayout.map((l) => [l.id, l]));
    Particles
    ─────────────────────────────────────────────── */
 function ParticleField() {
-  const [mounted, setMounted] = useState(false);
-  const [data, setData] = useState<Array<{ id: number; x: number; y: number; s: number; d: number; del: number }>>([]);
-
-  useEffect(() => {
-    setMounted(true);
-    setData(
-      Array.from({ length: 30 }, (_, i) => ({
-        id: i, x: Math.random() * 100, y: Math.random() * 100,
-        s: Math.random() * 2 + 0.5, d: Math.random() * 12 + 8, del: Math.random() * -8,
-      }))
-    );
-  }, []);
-
-  if (!mounted || data.length === 0) return null;
+  const random = (n: number) => { const value = Math.sin(n * 9301 + 49297) * 49297; return value - Math.floor(value); };
+  const data = Array.from({ length: 30 }, (_, i) => ({
+    id: i, x: random(i * 5) * 100, y: random(i * 5 + 1) * 100,
+    s: random(i * 5 + 2) * 2 + 0.5, d: random(i * 5 + 3) * 12 + 8, del: random(i * 5 + 4) * -8,
+  }));
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -139,7 +132,7 @@ function ParticleField() {
           key={p.id}
           className="absolute rounded-full bg-[var(--color-accent)]"
           style={{ width: p.s, height: p.s, left: `${p.x}%`, top: `${p.y}%`, opacity: 0.04 }}
-          animate={{ y: [0, -16, 0], x: [0, Math.random() > 0.5 ? 5 : -5, 0] }}
+          animate={{ y: [0, -16, 0], x: [0, p.id % 2 === 0 ? 5 : -5, 0] }}
           transition={{ duration: p.d, repeat: Infinity, delay: p.del, ease: "easeInOut" }}
         />
       ))}
@@ -259,7 +252,7 @@ function FilterBar({ active, onSelect }: { active: string; onSelect: (id: string
             "px-4 md:px-6 py-2 md:py-2.5 rounded-full text-[13px] md:text-[14px] font-semibold tracking-wide",
             "transition-all duration-300 border cursor-pointer",
             active === cat.id
-              ? "bg-[var(--color-accent)] text-white border-[var(--color-accent)] shadow-md shadow-[var(--color-accent-glow)]"
+              ? "bg-[var(--color-accent)] text-[#081C15] border-[var(--color-accent)] shadow-md shadow-[var(--color-accent-glow)]"
               : "bg-white/60 text-[var(--ink-dim)] border-[var(--color-border)] hover:border-[var(--color-accent)]/30 hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-subtle)]"
           )}
         >
@@ -433,19 +426,9 @@ function AllViewGrid({ items, hoveredId, onHover, onLeave }: {
   onLeave: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [cloudDims, setCloudDims] = useState({ width: 0, height: 0 });
-
-  /* Compute bounding box of the allLayout positions */
-  useEffect(() => {
-    if (allLayout.length === 0) return;
-    const xs = allLayout.map((l) => l.x);
-    const ys = allLayout.map((l) => l.y);
-    const minX = Math.min(...xs);
-    const maxX = Math.max(...xs);
-    const minY = Math.min(...ys);
-    const maxY = Math.max(...ys);
-    setCloudDims({ width: maxX - minX, height: maxY - minY });
-  }, []);
+  const xs = allLayout.map((item) => item.x);
+  const ys = allLayout.map((item) => item.y);
+  const cloudDims = { width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
 
   return (
     <div ref={containerRef} className="absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -497,7 +480,6 @@ function StatItem({ stat, index }: { stat: TechStat; index: number }) {
 
   useEffect(() => {
     if (!isInView) return;
-    setDisplayText("0");
     const duration = 2, steps = 60;
     const increment = stat.endValue / steps;
     let current = 0;
@@ -556,9 +538,9 @@ export default function TechPremium() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [mouse, setMouse] = useState({ x: 50, y: 50 });
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
-  useEffect(() => { setMounted(true); }, []);
+
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!sectionRef.current) return;

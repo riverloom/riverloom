@@ -77,7 +77,7 @@ function Headline() {
 function SupportingText() {
   return (
     <motion.p
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 1, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
       className="text-base md:text-lg text-[#6B6B6B] leading-relaxed max-w-xl md:max-w-2xl mt-6 md:mt-8"
@@ -122,13 +122,13 @@ function MagneticCTA({
   };
 
   const primaryClasses =
-    "bg-[#169B62] text-white shadow-[0_6px_24px_rgba(22,155,98,0.3)] hover:shadow-[0_12px_48px_rgba(22,155,98,0.45)] hover:bg-[#1FC77E]";
+    "bg-[#169B62] text-[#081C15] shadow-[0_6px_24px_rgba(22,155,98,0.3)] hover:shadow-[0_12px_48px_rgba(22,155,98,0.45)] hover:bg-[#1FC77E]";
   const secondaryClasses =
     "border border-[#E7E2D8] text-[#1C1C1C] hover:border-[#169B62] hover:text-[#169B62] hover:bg-[#E8F7EF]";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 1, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
     >

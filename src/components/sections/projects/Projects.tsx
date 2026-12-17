@@ -101,7 +101,7 @@ function SectionHeader({ isInView }: { isInView: boolean }) {
         transition={{ duration: 0.6, delay: 0.16, ease: [0.19, 1, 0.22, 1] }}
         className="mt-5 text-[15px] md:text-[16px] text-[#9E9E9E] max-w-[680px] leading-relaxed"
       >
-        Explore a selection of products and platforms we've designed, engineered, and launched — from AI-powered applications and enterprise software to premium digital experiences that solve real business challenges.
+        Explore a selection of products and platforms we&apos;ve designed, engineered, and launched — from AI-powered applications and enterprise software to premium digital experiences that solve real business challenges.
       </motion.p>
     </div>
   );

@@ -25,3 +25,16 @@ coverage/
 # TypeScript
 *.tsbuildinfo
 .env.local
+
+# Browser test transient output
+/test-results/
+/playwright-report/
+
+# Local validation output (concise results are maintained in docs)
+/reports/
+/seo-audit-results.json
+/seo-production-results.json
+
+# All environment files are private; .env.example remains trackable
+.env.*
+!.env.example

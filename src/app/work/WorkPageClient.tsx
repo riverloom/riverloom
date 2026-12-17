@@ -81,7 +81,7 @@ function StudioHero() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 1, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
             className="text-[clamp(40px,5.5vw,72px)] font-bold leading-[1.04] tracking-[-0.03em] text-[#1C1C1C] mb-6"
@@ -93,7 +93,7 @@ function StudioHero() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 1, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-lg md:text-xl leading-relaxed text-[#9E9E9E] max-w-2xl mx-auto"
@@ -327,7 +327,7 @@ function ProductGallery() {
           >
             
             <h2 className="text-[clamp(28px,3.5vw,44px)] font-bold tracking-[-0.03em] text-[#1C1C1C] mt-3">
-              Every Product We've Built
+              Every Product We&apos;ve Built
             </h2>
             <p className="text-base text-[#9E9E9E] max-w-xl mx-auto mt-2">
               {products.length} products across {categories.length} categories — interact with any card to explore.

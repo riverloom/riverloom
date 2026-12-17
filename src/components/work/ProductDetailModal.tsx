@@ -51,16 +51,27 @@ interface Props {
 
 export default function ProductDetailModal({ product, isOpen, onClose }: Props) {
   const [activeTab, setActiveTab] = useState<"overview" | "features" | "tech" | "timeline">("overview");
+  const dialogRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Keyboard escape
   useEffect(() => {
     if (!isOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.focus();
     const handler = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex="0"]');
+        if (controls?.length) {
+          const first = controls[0], last = controls[controls.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    return () => { window.removeEventListener("keydown", handler); previous?.focus(); };
   }, [isOpen, onClose]);
 
   // Lock body scroll
@@ -74,8 +85,13 @@ export default function ProductDetailModal({ product, isOpen, onClose }: Props) 
   // Reset scroll on product change
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
-    setActiveTab("overview");
   }, [product?.id]);
+
+  const [previousProduct, setPreviousProduct] = useState(product?.id);
+  if (previousProduct !== product?.id) {
+    setPreviousProduct(product?.id);
+    setActiveTab("overview");
+  }
 
   if (!product) return null;
 
@@ -120,6 +136,11 @@ export default function ProductDetailModal({ product, isOpen, onClose }: Props) 
 
           {/* Modal */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={product.name}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -129,6 +150,7 @@ export default function ProductDetailModal({ product, isOpen, onClose }: Props) 
           >
             {/* Close button */}
             <button
+              aria-label="Close project details"
               onClick={onClose}
               className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 flex items-center justify-center text-white/60 hover:text-white transition-all duration-300 border border-white/10"
             >

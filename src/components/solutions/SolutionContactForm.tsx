@@ -122,10 +122,10 @@ export default function SolutionContactForm() {
             >
               <div className="mb-12 text-center">
                 <h2 className="mb-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--color-text)]">
-                  Let's build something exceptional.
+                  Let&apos;s build something exceptional.
                 </h2>
                 <p className="mx-auto max-w-lg text-lg text-[var(--color-text-secondary)]">
-                  Tell us about your project and we'll craft a proposal tailored to your goals.
+                  Tell us about your project and we&apos;ll craft a proposal tailored to your goals.
                 </p>
               </div>
 

@@ -97,7 +97,7 @@ function HeroSection({
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           className="mb-8 flex items-center gap-2 text-sm text-[var(--color-text-tertiary)]"
         >
-          <Link href="/" className="hover:text-[var(--color-accent)] transition-colors">Home</Link>
+          <Link href="/" className="hover:text-[#087443] transition-colors">Home</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-[var(--color-text-secondary)]">Solutions</span>
           <ChevronRight className="h-3 w-3" />
@@ -126,7 +126,7 @@ function HeroSection({
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4 text-xl italic text-[var(--color-accent)]"
+              className="mb-4 text-xl italic text-[#087443]"
             >
               {solution.tagline}
             </motion.p>
@@ -175,7 +175,7 @@ function ProcessSection({ solution }: { solution: SolutionData }) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]"
+          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]"
         >
           Our Process
         </motion.h2>
@@ -185,7 +185,7 @@ function ProcessSection({ solution }: { solution: SolutionData }) {
           transition={{ delay: 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12 text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--color-text)]"
         >
-          How we deliver <span className="text-[var(--color-accent)]">{solution.title.split(" ")[0].toLowerCase()}</span> excellence
+          How we deliver <span className="text-[#087443]">{solution.title.split(" ")[0].toLowerCase()}</span> excellence
         </motion.h3>
 
         <div className="grid gap-6 md:grid-cols-5">
@@ -197,7 +197,7 @@ function ProcessSection({ solution }: { solution: SolutionData }) {
               transition={{ delay: 0.2 + i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="group rounded-[24px] border border-[var(--color-border)] bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
             >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent-subtle)] text-sm font-bold text-[var(--color-accent)]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent-subtle)] text-sm font-bold text-[#087443]">
                 {i + 1}
               </div>
               <h4 className="mb-2 text-base font-bold text-[var(--color-text)]">{step.title}</h4>
@@ -224,7 +224,7 @@ function CaseStudiesSection({ solution }: { solution: SolutionData }) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]"
+          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]"
         >
           Case Studies
         </motion.h2>
@@ -246,12 +246,12 @@ function CaseStudiesSection({ solution }: { solution: SolutionData }) {
               transition={{ delay: 0.2 + i * 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="group rounded-[32px] border border-[var(--color-border)] bg-white p-8 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-shadow duration-500"
             >
-              <div className="mb-4 inline-block rounded-full bg-[var(--color-accent-subtle)] px-4 py-1 text-sm font-bold text-[var(--color-accent)]">
+              <div className="mb-4 inline-block rounded-full bg-[var(--color-accent-subtle)] px-4 py-1 text-sm font-bold text-[#087443]">
                 {cs.metric}
               </div>
               <h4 className="mb-3 text-xl font-bold text-[var(--color-text)]">{cs.title}</h4>
               <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">{cs.context}</p>
-              <p className="text-sm font-medium text-[var(--color-accent)]">{cs.result}</p>
+              <p className="text-sm font-medium text-[#087443]">{cs.result}</p>
             </motion.div>
           ))}
         </div>
@@ -277,7 +277,7 @@ function BenefitsSection({ solution }: { solution: SolutionData }) {
           className="mb-12 text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--color-text)]"
         >
           Why choose our{" "}
-          <span className="text-[var(--color-accent)]">{solution.title.split(" ")[0].toLowerCase()}</span>{" "}
+          <span className="text-[#087443]">{solution.title.split(" ")[0].toLowerCase()}</span>{" "}
           expertise
         </motion.h2>
 
@@ -290,7 +290,7 @@ function BenefitsSection({ solution }: { solution: SolutionData }) {
               transition={{ delay: 0.1 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-start gap-3 rounded-[20px] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[var(--color-accent)]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#087443]" />
               <span className="text-[15px] text-[var(--color-text)]">{benefit}</span>
             </motion.div>
           ))}
@@ -316,7 +316,7 @@ function TechSection({ solution }: { solution: SolutionData }) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]"
+          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]"
         >
           Technology
         </motion.h2>
@@ -336,7 +336,7 @@ function TechSection({ solution }: { solution: SolutionData }) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.15 + i * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow-sm"
+              className="rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-accent)] hover:text-[#087443] hover:shadow-sm"
             >
               {item}
             </motion.span>
@@ -378,13 +378,13 @@ function FAQSection({ solution }: { solution: SolutionData }) {
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="flex w-full items-center justify-between px-6 py-5 text-left text-[15px] font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+                className="flex w-full items-center justify-between px-6 py-5 text-left text-[15px] font-semibold text-[var(--color-text)] transition-colors hover:text-[#087443]"
               >
                 {faq.q}
                 <motion.span
                   animate={{ rotate: openIndex === i ? 180 : 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex-shrink-0 text-[var(--color-accent)]"
+                  className="flex-shrink-0 text-[#087443]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </motion.span>
@@ -424,7 +424,7 @@ function OtherSolutionsSection({ solutions }: { solutions: SolutionData[] }) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[var(--color-accent)]"
+          className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#087443]"
         >
           Explore More
         </motion.h2>
@@ -457,12 +457,12 @@ function OtherSolutionsSection({ solutions }: { solutions: SolutionData[] }) {
                     </div>
                   )}
                   <div className="flex-1">
-                    <h4 className="text-base font-bold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                    <h4 className="text-base font-bold text-[var(--color-text)] group-hover:text-[#087443] transition-colors">
                       {sol.title}
                     </h4>
                     <p className="mt-0.5 text-sm text-[var(--color-text-secondary)]">{sol.tagline}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-[var(--color-text-tertiary)] transition-all duration-300 group-hover:text-[#087443] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </motion.div>
             );
